@@ -1,49 +1,143 @@
-# Web 手指个数与数字手势检测
+# 🎄 手势控制 3D 粒子圣诞树
 
-一个纯前端摄像头视觉检测项目，使用 MediaPipe Tasks Vision 的 HandLandmarker 模型识别 21 个手部关键点，并通过几何角度与距离规则判断左右手、每只手伸出的手指数、张开 / 收起状态和单手数字手势。
+一个使用 Three.js、MediaPipe Hands 和 GSAP 构建的交互式 3D 粒子圣诞树，通过手势控制实现丰富的交互效果。
 
-## 功能
+<div align="center">
+  <img src="https://img.shields.io/badge/Three.js-000000?style=for-the-badge&logo=three.js&logoColor=white" alt="Three.js" />
+  <img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React" />
+  <img src="https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/MediaPipe-FF6F00?style=for-the-badge&logo=google&logoColor=white" alt="MediaPipe" />
+</div>
 
-- 浏览器调用摄像头实时检测，无需后端服务。
-- 支持双手同时识别，并按画面左侧 / 右侧稳定显示检测结果。
-- 单手支持常见中文数字手势 1–10，包括 6、7、8、9、10。
-- 支持人脸表情检测，并使用 emoji 实时显示当前表情。
-- 显示双手伸指合计、单手数字、左右手、置信度。
-- 根据手指数判断“张开”“半张开”“收起 / 握拳”。
-- 使用 Three.js 粒子层为每个数字触发不同动效，数字 10 会触发满屏烟花。
-- Canvas 叠加显示手部关键点与骨架。
+## ✨ 特性
 
-## 运行
+- 🎨 **华丽的视觉效果**
+  - 金色发光粒子系统
+  - 多层烟花爆炸效果
+  - 飘雪动画
+  - 电影级光晕效果（UnrealBloomPass）
+  - 树顶闪烁星星
+
+- 🤲 **丰富的手势交互**
+  - **握拳**：控制粒子聚合成树形
+  - **张开**：粒子散开成星尘
+  - **6DOF 控制**：握拳时移动手部旋转树
+  - **1 根手指**：切换颜色主题
+  - **2 根手指**：开启/关闭飘雪
+  - **3 根手指**：触发烟花效果
+
+- 🌲 **真实的树形**
+  - 基于 Phyllotaxis（叶序）算法的自然树形
+  - 指数轮廓，底部宽顶部尖
+  - 分层结构，清晰的层次感
+  - 深棕色树干
+
+- ⚡ **高性能**
+  - 5000+ 粒子流畅运行
+  - 60fps 稳定帧率
+  - 优化的物理模拟
+
+## 🚀 快速开始
+
+### 安装依赖
 
 ```bash
 npm install
+```
+
+### 运行开发服务器
+
+```bash
 npm run dev
 ```
 
-打开终端输出的本地地址，点击“启动摄像头”并授权浏览器摄像头权限。
-
-首次点击启动时才会加载 MediaPipe 识别核心。手势模型会优先初始化，表情模型在后台继续加载，因此页面打开后不会长时间停留在“初始化中”。
-
-## 构建
+### 构建生产版本
 
 ```bash
 npm run build
-npm run preview
 ```
 
-## 代码结构
+## 🌐 在线部署
 
-- `src/main.js`：应用入口，只负责摄像头、模型、识别循环和模块编排。
-- `src/vision/`：手势识别、人脸表情识别和 MediaPipe 模型初始化。
-- `src/vision/handSmoother.js`：双手同屏时进行跨帧平滑、短暂丢帧保持和左右侧稳定分配。
-- `src/ui/`：Canvas 叠加层、手势结果和表情结果渲染。
-- `src/effects.js`、`src/gestureEffectController.js`：Three.js 粒子动效与稳定触发控制。
-- `src/config.js`、`src/dom.js`、`src/utils/`：配置、DOM 查询和通用工具函数。
-- `public/models/`、`public/vendor/mediapipe/wasm/`：随应用部署的 MediaPipe 模型与 Wasm 运行文件，避免线上首次访问依赖外部 CDN。
+### GitHub Pages（已配置自动部署）
 
-## 注意事项
+项目已配置 GitHub Actions 自动部署到 GitHub Pages。
 
-- 摄像头接口要求页面运行在 `localhost` 或 HTTPS 环境。
-- 模型和 Wasm 已放入 `public/`，构建后会随 `dist/` 一起发布；如果部署在子路径，请用 Vite 的 `--base=/你的路径/` 构建，确保资源地址正确。
-- 数字 10 在单手模式下按常见握拳手势识别，同时仍会显示伸出手指数为 0。
-- 识别结果依赖光线、遮挡、手指伸直程度和手掌角度；如需更高精度，可基于实际场景继续校准 `src/main.js` 中的角度与距离阈值。
+1. **启用 GitHub Pages**：
+   - 进入仓库设置：https://github.com/fuguther/gesture-christmas-tree-2/settings/pages
+   - Source 选择：**GitHub Actions**
+   - 保存设置
+
+2. **自动部署**：
+   - 每次推送到 `main` 分支会自动触发部署
+   - 部署完成后，访问：`https://fuguther.github.io/gesture-christmas-tree-2/`
+
+3. **手动触发部署**：
+   - 在 GitHub 仓库的 Actions 标签页，选择 "Deploy to GitHub Pages" workflow
+   - 点击 "Run workflow" 按钮
+
+### 其他部署选项
+
+#### Vercel（推荐，更简单）
+
+1. 访问 [Vercel](https://vercel.com)
+2. 导入 GitHub 仓库
+3. 自动检测 Vite 配置，点击部署
+4. 完成！会获得一个 `*.vercel.app` 域名
+
+#### Netlify
+
+1. 访问 [Netlify](https://www.netlify.com)
+2. 导入 GitHub 仓库
+3. Build command: `npm run build`
+4. Publish directory: `dist`
+5. 部署完成
+
+## 📋 使用说明
+
+1. **允许摄像头权限**：应用需要访问摄像头进行手势识别
+2. **握拳**：将手掌握成拳头，粒子会聚合成圣诞树形状
+3. **张开**：张开手掌，粒子会散开成星尘
+4. **旋转控制**：握拳时移动手部，可以旋转圣诞树
+5. **切换主题**：伸出 1 根手指（食指）
+6. **飘雪效果**：伸出 2 根手指（✌️）
+7. **烟花效果**：伸出 3 根手指（🤟）
+
+## 🛠️ 技术栈
+
+- **Three.js** - 3D 渲染引擎
+- **React** - UI 框架
+- **TypeScript** - 类型安全
+- **MediaPipe Hands** - 手势识别
+- **GSAP** - 动画库
+- **Vite** - 构建工具
+
+## 📦 项目结构
+
+```
+gesture-christmas-tree-2/
+├── components/
+│   └── GestureTree.tsx    # 主组件（Three.js + MediaPipe）
+├── App.tsx                 # React 应用入口
+├── index.tsx               # 应用初始化
+├── types.ts                # TypeScript 类型定义
+├── vite.config.ts          # Vite 配置
+└── package.json            # 项目依赖
+```
+
+## 🎨 视觉效果
+
+- **粒子着色器**：自定义 GLSL 着色器实现金色发光和闪烁效果
+- **后处理**：EffectComposer + UnrealBloomPass 实现电影级光晕
+- **物理模拟**：基于 LERP 的重力场和爆炸力
+- **多层烟花**：3 层爆炸效果，450+ 粒子，渐变色彩
+
+## 📝 许可证
+
+MIT License
+
+## 🙏 致谢
+
+- Three.js 社区
+- MediaPipe 团队
+- GSAP 团队
