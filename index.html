@@ -1,99 +1,70 @@
-<!doctype html>
-<html lang="zh-CN">
+<!DOCTYPE html>
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Web 手指个数与收放状态检测</title>
-  </head>
+    <title>Grand Luxury Interactive Christmas Tree</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+      
+      body, html {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background-color: #020402; /* Deepest Green/Black */
+      }
+
+      /* Photo overlay animations */
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      @keyframes scaleIn {
+        from {
+          transform: scale(0.8);
+          opacity: 0;
+        }
+        to {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+
+      .animate-fade-in {
+        animation: fadeIn 0.3s ease-out;
+      }
+
+      .animate-scale-in {
+        animation: scaleIn 0.4s ease-out;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "@react-three/fiber": "https://aistudiocdn.com/@react-three/fiber@^9.4.0",
+    "three": "https://aistudiocdn.com/three@^0.181.2",
+    "@react-three/postprocessing": "https://aistudiocdn.com/@react-three/postprocessing@^3.0.4",
+    "@react-three/drei": "https://aistudiocdn.com/@react-three/drei@^10.7.7",
+    "postprocessing": "https://aistudiocdn.com/postprocessing@^6.38.0",
+    "@mediapipe/tasks-vision": "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.3/+esm"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
   <body>
-    <div id="effectLayer" aria-hidden="true"></div>
-    <main class="app">
-      <section class="hero">
-        <div>
-          <p class="eyebrow">MediaPipe + 摄像头实时视觉检测</p>
-          <h1>手指个数与数字手势检测</h1>
-          <p class="subtitle">
-            在浏览器中调用摄像头，识别手部关键点，实时判断左右手、伸出手指数，以及单手 1–10 数字手势。
-          </p>
-        </div>
-        <div class="hero-card" aria-live="polite">
-          <span>模型状态</span>
-          <strong id="modelStatus">等待启动</strong>
-        </div>
-      </section>
-
-      <section class="workspace">
-        <div class="camera-panel">
-          <div class="video-wrap">
-            <video id="webcam" autoplay playsinline muted></video>
-            <canvas id="overlay"></canvas>
-            <div id="faceOverlay" class="face-overlay" hidden>🙂</div>
-            <div id="emptyHint" class="empty-hint">
-              点击“启动摄像头”开始检测
-            </div>
-          </div>
-
-          <div class="controls">
-            <button id="toggleCamera" type="button" disabled>启动摄像头</button>
-            <div class="status-line">
-              <span id="cameraStatus">摄像头未启动</span>
-              <span id="fpsStatus">FPS: --</span>
-            </div>
-          </div>
-        </div>
-
-        <aside class="result-panel" aria-live="polite">
-          <div class="summary-card">
-            <span id="summaryLabel" class="label">识别数字</span>
-            <strong id="totalCount">--</strong>
-            <small id="globalState">等待检测</small>
-          </div>
-
-          <article class="face-card">
-            <span class="label">人脸表情</span>
-            <div class="face-card__body">
-              <strong id="faceEmoji">🙂</strong>
-              <div>
-                <b id="faceExpressionName">等待检测</b>
-                <small id="faceExpressionDetail">请将人脸放入画面</small>
-              </div>
-            </div>
-          </article>
-
-          <div class="side-results">
-            <article class="side-card">
-              <span>画面左侧手</span>
-              <strong id="leftHandValue">未检测</strong>
-              <small id="leftHandDetail">--</small>
-            </article>
-            <article class="side-card">
-              <span>画面右侧手</span>
-              <strong id="rightHandValue">未检测</strong>
-              <small id="rightHandDetail">--</small>
-            </article>
-          </div>
-
-          <div id="handResults" class="hand-results">
-            <div class="placeholder">
-              请把手掌放入画面，保持光线充足，手部尽量不要遮挡。
-            </div>
-          </div>
-
-          <div class="tips">
-            <h2>使用提示</h2>
-            <ul>
-              <li>双手同屏时按画面左侧 / 右侧稳定分配，减少左右跳动。</li>
-              <li>单手支持常见中文数字手势 1–10，包括 6、7、8、9、10。</li>
-              <li>支持人脸表情识别，并使用 emoji 显示当前表情。</li>
-              <li>识别到不同数字会触发不同粒子动效，数字 10 会绽放烟花。</li>
-              <li>伸直手指并让指尖露出画面可提高准确率。</li>
-              <li>摄像头权限仅在本地浏览器中使用，不会上传视频。</li>
-            </ul>
-          </div>
-        </aside>
-      </section>
-    </main>
-
-    <script type="module" src="/src/main.js"></script>
-  </body>
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
 </html>
