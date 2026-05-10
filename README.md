@@ -8,8 +8,8 @@
 
 | 端点 | 预览地址 |
 |------|---------|
-| VPS 域名 A | [opencv.ssdwgg.site](http://opencv.ssdwgg.site) |
-| VPS 域名 B | [opencv.aiwgg.cn](http://opencv.aiwgg.cn) |
+| VPS 域名 A | [opencv.ssdwgg.site](https://opencv.ssdwgg.site) |
+| VPS 域名 B | [opencv.aiwgg.cn](https://opencv.aiwgg.cn) |
 | GitHub Pages | [ssdwgg.github.io/opencv](https://ssdwgg.github.io/opencv/) |
 
 ## 功能
