@@ -9,6 +9,16 @@
   <img src="https://img.shields.io/badge/MediaPipe-FF6F00?style=for-the-badge&logo=google&logoColor=white" alt="MediaPipe" />
 </div>
 
+## 🌐 在线预览
+
+项目已实现三端自动部署，每次推送代码后自动更新：
+
+| 端点 | 预览地址 |
+|------|---------|
+| VPS 域名 A | [opencv.ssdwgg.site](http://opencv.ssdwgg.site) |
+| VPS 域名 B | [opencv.aiwgg.cn](http://opencv.aiwgg.cn) |
+| GitHub Pages | [ssdwgg.github.io/opencv](https://ssdwgg.github.io/opencv/) |
+
 ## ✨ 特性
 
 - 🎨 **华丽的视觉效果**
@@ -57,41 +67,21 @@ npm run dev
 npm run build
 ```
 
-## 🌐 在线部署
+## 📦 项目结构
 
-### GitHub Pages（已配置自动部署）
-
-项目已配置 GitHub Actions 自动部署到 GitHub Pages。
-
-1. **启用 GitHub Pages**：
-   - 进入仓库设置：https://github.com/fuguther/gesture-christmas-tree-2/settings/pages
-   - Source 选择：**GitHub Actions**
-   - 保存设置
-
-2. **自动部署**：
-   - 每次推送到 `main` 分支会自动触发部署
-   - 部署完成后，访问：`https://fuguther.github.io/gesture-christmas-tree-2/`
-
-3. **手动触发部署**：
-   - 在 GitHub 仓库的 Actions 标签页，选择 "Deploy to GitHub Pages" workflow
-   - 点击 "Run workflow" 按钮
-
-### 其他部署选项
-
-#### Vercel（推荐，更简单）
-
-1. 访问 [Vercel](https://vercel.com)
-2. 导入 GitHub 仓库
-3. 自动检测 Vite 配置，点击部署
-4. 完成！会获得一个 `*.vercel.app` 域名
-
-#### Netlify
-
-1. 访问 [Netlify](https://www.netlify.com)
-2. 导入 GitHub 仓库
-3. Build command: `npm run build`
-4. Publish directory: `dist`
-5. 部署完成
+```
+opencv/
+├── components/
+│   └── GestureTree.tsx    # 主组件（Three.js + MediaPipe）
+├── App.tsx                 # React 应用入口
+├── index.tsx               # 应用初始化
+├── types.ts                # TypeScript 类型定义
+├── vite.config.ts          # Vite 配置
+├── .github/
+│   └── workflows/
+│       └── deploy.yml      # 三端自动部署 CI
+└── package.json            # 项目依赖
+```
 
 ## 📋 使用说明
 
@@ -111,19 +101,6 @@ npm run build
 - **MediaPipe Hands** - 手势识别
 - **GSAP** - 动画库
 - **Vite** - 构建工具
-
-## 📦 项目结构
-
-```
-gesture-christmas-tree-2/
-├── components/
-│   └── GestureTree.tsx    # 主组件（Three.js + MediaPipe）
-├── App.tsx                 # React 应用入口
-├── index.tsx               # 应用初始化
-├── types.ts                # TypeScript 类型定义
-├── vite.config.ts          # Vite 配置
-└── package.json            # 项目依赖
-```
 
 ## 🎨 视觉效果
 
